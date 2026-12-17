@@ -29,7 +29,7 @@ jobs:
           python-version: '3.11'
 
       - name: Install OCI SDK
-        run: pip install oci
+        run: pip install oci==2.194.0
 
       - name: Set up OCI credentials
         env:
