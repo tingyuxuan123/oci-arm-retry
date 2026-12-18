@@ -27,7 +27,7 @@ UBUNTU_VERSION = "24.04"
 ARM_OCPUS = 2
 ARM_MEMORY_IN_GBS = 12
 BOOT_VOLUME_SIZE_IN_GBS = 100
-RETRY_INTERVAL = 90  # seconds, capacity errors only
+RETRY_INTERVAL = 300  # seconds, capacity errors only (5 min, user set 2026-12-18)
 RATE_LIMIT_BACKOFF = 600  # seconds after HTTP 429
 MAX_TOTAL_VOLUME_GBS = 200  # Always Free boot + block volume allowance
 OPEN_PORTS = [22, 80, 443]
@@ -263,6 +263,7 @@ def try_create_instance(subnet_id, ad_name, image_id):
             source_details=oci.core.models.InstanceSourceViaImageDetails(
                 image_id=image_id,
                 boot_volume_size_in_gbs=BOOT_VOLUME_SIZE_IN_GBS,
+                boot_volume_vpus_per_gb=120,
             ),
             create_vnic_details=oci.core.models.CreateVnicDetails(
                 subnet_id=subnet_id, assign_public_ip=True
