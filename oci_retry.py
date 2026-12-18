@@ -91,12 +91,16 @@ def check_volume_budget(ad_names):
     used = 0
     for ad in ad_names:
         for vol in storage.list_boot_volumes(
-            ad, COMPARTMENT_ID, retry_strategy=retry
+            availability_domain=ad,
+            compartment_id=COMPARTMENT_ID,
+            retry_strategy=retry,
         ).data:
             if vol.lifecycle_state not in ("TERMINATED", "TERMINATING"):
                 used += vol.size_in_gbs or 0
         for vol in storage.list_volumes(
-            COMPARTMENT_ID, availability_domain=ad, retry_strategy=retry
+            compartment_id=COMPARTMENT_ID,
+            availability_domain=ad,
+            retry_strategy=retry,
         ).data:
             if vol.lifecycle_state not in ("TERMINATED", "TERMINATING"):
                 used += vol.size_in_gbs or 0
